@@ -1,0 +1,222 @@
+{
+  "$schema": "../node_modules/@ds-contracts/schema/contract.schema.json",
+  "id": "ds.button",
+  "name": "Button",
+  "version": "0.1.0",
+  "status": "stable",
+  "description": "Triggers an action. Renders a native <button> (type=\"button\" by default); when href is set it renders an <a> with native link semantics and aria-disabled while disabled. The label is the children channel, rendered directly inside the root. Variant and size drive color and padding bindings.",
+  "semantics": {
+    "element": "button"
+  },
+  "props": [
+    {
+      "name": "variant",
+      "description": "Visual prominence of the action.",
+      "type": {
+        "enum": [
+          "primary",
+          "secondary",
+          "ghost"
+        ]
+      },
+      "default": "primary",
+      "bindings": {
+        "figma": {
+          "kind": "VARIANT",
+          "property": "Variant",
+          "values": {
+            "primary": "Primary",
+            "secondary": "Secondary",
+            "ghost": "Ghost"
+          }
+        },
+        "code": {
+          "prop": "variant"
+        }
+      }
+    },
+    {
+      "name": "size",
+      "description": "Control density.",
+      "type": {
+        "enum": [
+          "sm",
+          "md",
+          "lg"
+        ]
+      },
+      "default": "md",
+      "bindings": {
+        "figma": {
+          "kind": "VARIANT",
+          "property": "Size",
+          "values": {
+            "sm": "Sm",
+            "md": "Md",
+            "lg": "Lg"
+          }
+        },
+        "code": {
+          "prop": "size"
+        }
+      }
+    },
+    {
+      "name": "disabled",
+      "description": "Prevents interaction and communicates unavailability.",
+      "type": "boolean",
+      "default": false,
+      "bindings": {
+        "figma": {
+          "kind": "BOOLEAN",
+          "property": "Disabled"
+        },
+        "code": {
+          "prop": "disabled"
+        }
+      }
+    },
+    {
+      "name": "href",
+      "description": "Native anchor href. When set, the button renders as an <a> (link semantics); the native type prop is ignored.",
+      "type": "text",
+      "bindings": {
+        "figma": {
+          "kind": "NONE"
+        },
+        "code": {
+          "prop": "href"
+        }
+      }
+    },
+    {
+      "name": "type",
+      "description": "Native button type; ignored when rendering a link.",
+      "type": {
+        "enum": [
+          "button",
+          "submit",
+          "reset"
+        ]
+      },
+      "default": "button",
+      "bindings": {
+        "figma": {
+          "kind": "NONE"
+        },
+        "code": {
+          "prop": "type"
+        }
+      }
+    },
+    {
+      "name": "children",
+      "description": "Button label.",
+      "type": "text",
+      "bindings": {
+        "figma": {
+          "kind": "TEXT",
+          "property": "Label"
+        },
+        "code": {
+          "prop": "children"
+        }
+      }
+    }
+  ],
+  "states": [
+    "disabled"
+  ],
+  "anatomy": {
+    "root": {
+      "layout": {
+        "display": "inline-flex",
+        "direction": "row",
+        "align": "center",
+        "justify": "center"
+      },
+      "tokens": {
+        "border-radius": "{ds.p.radius.200}",
+        "border-width": "{ds.p.border.width.100}",
+        "padding-block": "{ds.p.space.50}",
+        "padding-inline": "{ds.p.space.200}",
+        "font-family": "{ds.s.font.family.sans}",
+        "font-size": "{ds.s.font.size.control}",
+        "font-weight": "{ds.s.font.weight.control}",
+        "line-height": "{ds.s.font.line.height.control}"
+      },
+      "literals": {
+        "border-color": "transparent"
+      },
+      "declared": {
+        "border-style": "solid",
+        "cursor": "pointer",
+        "text-decoration-line": "none"
+      },
+      "tokensByProp": [
+        {
+          "prop": "variant",
+          "map": {
+            "primary": {
+              "background-color": "{ds.s.color.action.background.default}",
+              "color": "{ds.s.color.action.foreground.default}"
+            },
+            "secondary": {
+              "background-color": "{ds.s.color.surface.background.subtle}",
+              "color": "{ds.s.color.text.default}",
+              "border-color": "{ds.s.color.border.default}"
+            },
+            "ghost": {
+              "color": "{ds.s.color.text.default}"
+            }
+          }
+        },
+        {
+          "prop": "size",
+          "map": {
+            "sm": {
+              "padding-inline": "{ds.p.space.100}"
+            },
+            "lg": {
+              "padding-inline": "{ds.p.space.300}"
+            }
+          }
+        }
+      ],
+      "literalsByProp": [
+        {
+          "prop": "variant",
+          "map": {
+            "ghost": {
+              "background-color": "transparent"
+            }
+          }
+        }
+      ],
+      "states": {
+        "disabled": {
+          "background-color": "{ds.s.color.surface.background.strong}",
+          "color": "{ds.s.color.text.muted}"
+        }
+      },
+      "declaredStates": {
+        "disabled": {
+          "cursor": "not-allowed"
+        }
+      },
+      "content": {
+        "prop": "children"
+      }
+    }
+  },
+  "anchors": {
+    "figma": {
+      "fileKey": null,
+      "componentSetKey": null
+    },
+    "code": {
+      "importPath": "src/Button/Button",
+      "export": "Button"
+    }
+  }
+}

@@ -10,6 +10,7 @@
     "build": "pnpm --filter @ds/tokens build",
     "test": "pnpm --filter @ds/tokens test && pnpm --filter @ds/components test",
     "typecheck": "pnpm --filter @ds/tokens typecheck && pnpm --filter @ds/components typecheck",
+    "parity": "pnpm --filter @ds/components parity",
     "storybook": "pnpm --filter @ds/storybook dev"
   }
 }

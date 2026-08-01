@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -102,5 +102,58 @@ describe('dist/tokens.json', () => {
     expect(tokens.ds.p.color.gray['50'].$value).toBe('#f9fafb');
     expect(tokens.ds.s.space.md.$value).toBe('{ds.p.space.200}');
     expect(tokens.ds.s.color.text.default.$value).toBe('{ds.p.color.gray.900}');
+  });
+});
+
+describe('contract token integrity (ADR-0009)', () => {
+  const contractsDir = path.resolve(packageRoot, '../components/contracts');
+
+  function resolveToken(ref: string, tokenTree: Record<string, unknown>): boolean {
+    const segments = ref.replace(/^{/, '').replace(/}$/, '').split('.').filter((s) => !s.startsWith('{'));
+    let node: unknown = tokenTree;
+    for (const segment of segments) {
+      if (!node || typeof node !== 'object' || !(segment in (node as Record<string, unknown>))) {
+        return false;
+      }
+      node = (node as Record<string, unknown>)[segment];
+    }
+    return Boolean(node) && typeof node === 'object' && '$value' in (node as Record<string, unknown>);
+  }
+
+  function collectRefs(value: unknown, refs: string[]): void {
+    if (typeof value === 'string' && value.startsWith('{')) {
+      refs.push(value);
+    } else if (value && typeof value === 'object') {
+      for (const child of Object.values(value as Record<string, unknown>)) {
+        collectRefs(child, refs);
+      }
+    }
+  }
+
+  it('every contract token binding resolves in the emitted token set', () => {
+    const tokenTree = JSON.parse(readFileSync(tokensJsonPath, 'utf8')) as Record<string, unknown>;
+    const contractFiles = readdirSync(contractsDir).filter((f) => f.endsWith('.contract.json'));
+    expect(contractFiles.length).toBeGreaterThan(0);
+    const refs: string[] = [];
+    for (const file of contractFiles) {
+      const contract = JSON.parse(readFileSync(path.join(contractsDir, file), 'utf8'));
+      collectRefs(contract, refs);
+    }
+    const missing = refs.filter((ref) => !resolveToken(ref, tokenTree));
+    expect(missing, `unresolved contract bindings: ${missing.join(', ')}`).toEqual([]);
+  });
+
+  it('every contract binding var() name is defined in the emitted variables.css', () => {
+    const defined = parseDefinedVars(css);
+    const contractFiles = readdirSync(contractsDir).filter((f) => f.endsWith('.contract.json'));
+    const refs: string[] = [];
+    for (const file of contractFiles) {
+      const contract = JSON.parse(readFileSync(path.join(contractsDir, file), 'utf8'));
+      collectRefs(contract, refs);
+    }
+    const names = refs.map((ref) => ref.replace(/^{/, '').replace(/}$/, '').split('.').join('-'));
+    for (const name of names) {
+      expect(defined.has(name), `--${name} is not defined in variables.css`).toBe(true);
+    }
   });
 });
