@@ -31,18 +31,15 @@ ai-design-system-proof/
 
 Work is planned and tracked on the **wayfinder map**: [Map: AI-native design system POC (Phase 1)](https://github.com/Blind3y3Design/ai-design-system-proof/issues/1).
 
-**Decided:**
+**Scaffolded:**
 
-- Stack exposes orientation via a `direction` prop (`column`/`row`) mapped to a BEM modifier
-- DSDS is adopted as a *generated, one-way* documentation export (deferred until the spec's 1.0)
+- pnpm monorepo with `@ds/tokens`, `@ds/components`, and the Storybook app
+- DTCG token pipeline (Style Dictionary → `variables.css`) with primitive + semantic layers under a `ds.` root, semantic aliases emitted as `var()` references, one Light theme
+- CI test gate (`pnpm test`)
 
-**Pending (open tickets on the map):**
+**In progress (open tickets on the map):**
 
-- Token taxonomy and pipeline (#3) — the natural next decision
-- Reusable typography model (#5)
-- Contract-first vs code-first adoption of `@ds-contracts` (#6)
-
-The repo is not yet scaffolded — the open decisions shape the build, so scaffolding waits on them.
+- T2–T6: contract-bound components (Button, layout primitives, typography, Badge/Image, ProductCard)
 
 ## Phase 2
 

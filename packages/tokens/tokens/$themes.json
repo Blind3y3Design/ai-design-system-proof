@@ -1,0 +1,13 @@
+{
+  "$themes": [
+    {
+      "id": "light",
+      "name": "Light",
+      "group": "base",
+      "selectedTokenSets": {
+        "primitive": "source",
+        "semantic": "enabled"
+      }
+    }
+  ]
+}

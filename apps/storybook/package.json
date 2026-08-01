@@ -1,0 +1,26 @@
+{
+  "name": "@ds/storybook",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "storybook dev -p 6006",
+    "build": "storybook build"
+  },
+  "dependencies": {
+    "@ds/components": "workspace:*",
+    "@ds/tokens": "workspace:*",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8"
+  },
+  "devDependencies": {
+    "@storybook/react-vite": "^10.5.5",
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.4",
+    "prettier": "^3.0.0",
+    "storybook": "^10.5.5",
+    "typescript": "^5.9.3",
+    "vite": "^8.2.0",
+    "vite-plus": "^0.2.0"
+  }
+}

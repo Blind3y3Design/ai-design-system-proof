@@ -1,0 +1,15 @@
+{
+  "name": "ai-design-system-proof",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@8.11.0",
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "scripts": {
+    "build": "pnpm --filter @ds/tokens build",
+    "test": "pnpm --filter @ds/tokens test && pnpm --filter @ds/components test",
+    "typecheck": "pnpm --filter @ds/tokens typecheck && pnpm --filter @ds/components typecheck",
+    "storybook": "pnpm --filter @ds/storybook dev"
+  }
+}
