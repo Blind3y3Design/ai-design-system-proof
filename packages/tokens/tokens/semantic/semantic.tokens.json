@@ -23,6 +23,14 @@
           "default": { "$type": "color", "$value": "{ds.p.color.gray.300}" },
           "subtle": { "$type": "color", "$value": "{ds.p.color.gray.200}" },
           "strong": { "$type": "color", "$value": "{ds.p.color.gray.400}" }
+        },
+        "action": {
+          "background": {
+            "default": { "$type": "color", "$value": "{ds.p.color.blue.600}" }
+          },
+          "foreground": {
+            "default": { "$type": "color", "$value": "{ds.p.color.white}" }
+          }
         }
       },
       "space": {

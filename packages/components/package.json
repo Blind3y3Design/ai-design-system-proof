@@ -8,7 +8,8 @@
   },
   "scripts": {
     "test": "vitest run",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "parity": "pnpm --filter @ds/tokens build && node scripts/check-contracts.mjs && ds-contracts diff && ds-contracts extract"
   },
   "dependencies": {
     "@ds/tokens": "workspace:*"
@@ -17,6 +18,8 @@
     "react": "^19.2.8"
   },
   "devDependencies": {
+    "@ds-contracts/cli": "^0.3.0",
+    "@ds-contracts/schema": "^16.0.0",
     "@testing-library/jest-dom": "^7.0.0",
     "@testing-library/react": "^16.3.2",
     "@types/node": "^26.1.2",

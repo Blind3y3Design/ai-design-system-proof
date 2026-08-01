@@ -1,0 +1,15 @@
+{
+  "$comment": "ds-contracts configuration (extract + diff verbs). `generate` defaults arrive with Phase 2 contract-first entries. Every path is relative to this file. Tokens come from the built @ds/tokens merge (`pnpm --filter @ds/tokens build`).",
+  "code": {
+    "adapter": "react-tsx",
+    "root": "src"
+  },
+  "tokens": [
+    "../tokens/dist/tokens.json"
+  ],
+  "idPrefix": "ds",
+  "out": "ds-contracts/out",
+  "diagnose": {
+    "contracts": "contracts"
+  }
+}
